@@ -22,7 +22,11 @@ def custom_generate_unique_id(route: APIRoute) -> str:
         return default_generate_unique_id(self)
 def custom_generate_unique_id(route: APIRoute) -> str:
     return f"{route.tags[0]}-{route.name}"
-    
+def generate_unique_id(self) -> str:
+    if self.tags:
+        return f"{self.tags[0]}-{self.name}"
+    return default_generate_unique_id(self)
+    default_generate_unique_id = APIRoute.generate_unique_id
 
 if settings.SENTRY_DSN and settings.FASTAPI_ENV != "development":
     sentry_sdk.init(dsn=str(settings.SENTRY_DSN), enable_tracing=True)

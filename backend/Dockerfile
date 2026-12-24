@@ -14,6 +14,8 @@ COPY ./frontend /app/frontend
 ARG VITE_API_URL=
 
 RUN bun run build
+RUN bun run generate-sw
+FROM python:3.14-slim AS backend-build
 
 
 FROM python:3.14

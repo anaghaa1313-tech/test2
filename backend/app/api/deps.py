@@ -17,7 +17,9 @@ reusable_oauth2 = OAuth2PasswordBearer(
     tokenUrl=f"{settings.API_V1_STR}/login/access-token"
 )
 
-
+def get_datetime_utc() -> datetime:
+    return datetime.now(timezone.utc)
+    
 def get_db() -> Generator[Session]:
     with Session(engine) as session:
         yield session
